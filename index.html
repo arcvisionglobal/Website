@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GWJ LIVE TEAM — Royal Access</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Fira+Code:wght@400;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #06040a;
+            --card-bg: #0d0a14;
+            --gold: #f5c542;
+            --gold-glow: rgba(245, 197, 66, 0.35);
+            --purple: #9b51e0;
+            --purple-border: rgba(155, 81, 224, 0.4);
+            --green: #00e676;
+            --text-main: #ffffff;
+            --text-muted: #8e82a8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(155, 81, 224, 0.2) 0%, transparent 60%);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .portal-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--card-bg);
+            border: 2px solid var(--purple-border);
+            border-radius: 20px;
+            padding: 30px 22px;
+            box-shadow: 0 0 35px rgba(155, 81, 224, 0.25), 0 10px 40px rgba(0,0,0,0.8);
+            position: relative;
+        }
+
+        /* Top Curved Gold Border */
+        .portal-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 25%;
+            right: 25%;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 0 15px var(--gold-glow);
+        }
+
+        /* Logo Section */
+        .logo-wrapper {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--gold), var(--purple));
+            box-shadow: 0 0 20px var(--gold-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-wrapper img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #000;
+        }
+
+        .title {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            font-weight: 900;
+            text-align: center;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-shadow: 0 0 15px var(--gold-glow);
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            color: var(--gold);
+            margin-top: 6px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        /* Status Grid */
+        .status-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 22px 0;
+        }
+
+        .status-box {
+            background: #151022;
+            border: 1px solid var(--purple-border);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .status-label {
+            font-size: 8px;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .status-value {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Routing Section */
+        .section-label {
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 2.5px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .nodes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .node-btn {
+            background: #141021;
+            border: 1px solid #3b285c;
+            border-radius: 8px;
+            padding: 10px 4px;
+            color: var(--text-muted);
+            font-family: 'Inter', sans-serif;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .node-btn.active {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(245, 197, 66, 0.1);
+            box-shadow: 0 0 10px rgba(245, 197, 66, 0.2);
+        }
+
+        /* Action Buttons (Gold Styled) */
+        .gold-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            background: linear-gradient(90deg, #d4a311, #f5c542);
+            color: #0d0a14;
+            border: none;
+            box-shadow: 0 0 20px rgba(245, 197, 66, 0.3);
+        }
+
+        .gold-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 25px rgba(245, 197, 66, 0.5);
+        }
+
+        .gold-btn.completed {
+            background: rgba(0, 230, 118, 0.15);
+            border: 1px solid var(--green);
+            color: var(--green);
+            box-shadow: none;
+        }
+
+        /* Secondary Key Button */
+        .key-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            background: #141021;
+            border: 1px solid var(--purple-border);
+            color: var(--gold);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.3s;
+        }
+
+        .key-btn:hover {
+            border-color: var(--gold);
+            background: rgba(245, 197, 66, 0.05);
+        }
+
+        .sub-text {
+            text-align: center;
+            font-size: 8.5px;
+            letter-spacing: 1.2px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        /* Final Access Unlock Button */
+        .unlock-btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            transition: all 0.3s ease;
+            cursor: not-allowed;
+            background: #221c32;
+            color: #5d5373;
+            border: 1px solid #3d3257;
+        }
+
+        .unlock-btn.ready {
+            cursor: pointer;
+            background: linear-gradient(135deg, #f5c542, #b8860b);
+            color: #000000;
+            box-shadow: 0 0 30px var(--gold-glow);
+        }
+
+        /* Terminal Box */
+        .terminal {
+            background: #07050b;
+            border: 1px solid rgba(155, 81, 224, 0.3);
+            border-radius: 10px;
+            padding: 12px;
+            font-family: 'Fira Code', monospace;
+            font-size: 10px;
+            line-height: 1.5;
+            color: #00e676;
+            height: 110px;
+            overflow-y: auto;
+            margin-top: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-card">
+        <!-- Logo -->
+        <div class="logo-wrapper">
+            <img src="YOUR_LOGO_URL_HERE" alt="Logo" onerror="this.src='https://ui-avatars.com/api/?name=GWJ+LIVE&background=000&color=f5c542&size=200'">
+        </div>
+
+        <h1 class="title">GWJ LIVE TEAM</h1>
+        <p class="subtitle">OBSIDIAN ROYAL ACCESS</p>
+
+        <!-- Status Grid -->
+        <div class="status-grid">
+            <div class="status-box">
+                <div class="status-label">SHIELD</div>
+                <div class="status-value">ROYAL GUARD</div>
+            </div>
+            <div class="status-box">
+                <div class="status-label">NETWORK</div>
+                <div class="status-value">OBSD-SECURED</div>
+            </div>
+        </div>
+
+        <!-- Routing Nodes -->
+        <div class="section-label">SELECT ROUTING NODE</div>
+        <div class="nodes-grid">
+            <button class="node-btn active" onclick="selectNode(this, 'NODE I - FAST')">NODE I - FAST</button>
+            <button class="node-btn" onclick="selectNode(this, 'NODE II - STEALTH')">NODE II - STEALTH</button>
+            <button class="node-btn" onclick="selectNode(this, 'NODE III - BACKUP')">NODE III - BACKUP</button>
+        </div>
+
+        <!-- Main Golden Triggers -->
+        <button id="tgBtn" class="gold-btn" onclick="completeTask('tg')">
+            ★ JOIN TELEGRAM CHANNELS
+        </button>
+
+        <button id="igBtn" class="gold-btn" onclick="completeTask('ig')">
+            ★ FOLLOW ON INSTAGRAM
+        </button>
+
+        <div class="key-btn">
+            <span>🔑</span> NO SHORTENER - PAY & GET KEY INSTANTLY
+        </div>
+
+        <div class="sub-text">COMPLETE TASKS TO UNLOCK DESTINATION</div>
+
+        <!-- Final Unlock Button -->
+        <button id="unlockBtn" class="unlock-btn" onclick="openDestination()" disabled>
+            🔒 UNLOCK KEY
+        </button>
+
+        <!-- Terminal Logs -->
+        <div class="terminal" id="terminalLog">
+            <div>> obsidian royal engine booting...</div>
+            <div>> ROYAL_BOOT: OK</div>
+            <div>> TOKEN_VERIFIED - ROYAL HANDSHAKE...</div>
+        </div>
+    </div>
+
+    <script>
+        const TELEGRAM_LINK = "https://t.me/gwjlivee"; // आपका Telegram
+        const INSTAGRAM_LINK = "https://www.instagram.com/gwj.livee?knvt=aDY3OHNrbzFpZTRp"; // आपका Instagram
+        const FINAL_DESTINATION_LINK = "https://t.me/gwjlivee"; // अनलॉक होने पर खुलने वाला लिंक
+
+        let tgDone = false;
+        let igDone = false;
+
+        function addLog(message) {
+            const term = document.getElementById('terminalLog');
+            const time = new Date().toLocaleTimeString('en-GB', { hour12: false });
+            const line = document.createElement('div');
+            line.textContent = `[${time}] > ${message}`;
+            term.appendChild(line);
+            term.scrollTop = term.scrollHeight;
+        }
+
+        function selectNode(btn, nodeName) {
+            document.querySelectorAll('.node-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            addLog(`ROUTING SWITCHED TO ${nodeName}`);
+        }
+
+        function completeTask(type) {
+            if (type === 'tg') {
+                window.open(TELEGRAM_LINK, '_blank');
+                tgDone = true;
+                const btn = document.getElementById('tgBtn');
+                btn.classList.add('completed');
+                btn.innerHTML = '★ TELEGRAM JOINED';
+                addLog('CLIENT_IP_DETECT: ROYAL SUBJECT VERIFIED');
+            } else if (type === 'ig') {
+                window.open(INSTAGRAM_LINK, '_blank');
+                igDone = true;
+                const btn = document.getElementById('igBtn');
+                btn.classList.add('completed');
+                btn.innerHTML = '★ INSTAGRAM FOLLOWED';
+                addLog('TOKEN_VERIFIED - HANDSHAKE COMPLETE');
+            }
+            checkUnlock();
+        }
+
+        function checkUnlock() {
+            if (tgDone && igDone) {
+                const unlockBtn = document.getElementById('unlockBtn');
+                unlockBtn.disabled = false;
+                unlockBtn.classList.add('ready');
+                unlockBtn.innerHTML = '⚡ GENERATE ACCESS ⚡';
+                addLog('ALL TASKS COMPLETED - KEY UNLOCKED');
+            }
+        }
+
+        function openDestination() {
+            if (tgDone && igDone) {
+                addLog('REDIRECTING...');
+                setTimeout(() => {
+                    window.location.href = FINAL_DESTINATION_LINK;
+                }, 500);
+            }
+        }
+    </script>
+
+</body>
+</html>
