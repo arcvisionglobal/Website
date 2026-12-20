@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GWJ LIVE TEAM — Royal Access</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Fira+Code:wght@400;500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #06040a;
+            --card-bg: #0f0b17;
+            --gold: #f5c542;
+            --gold-glow: rgba(245, 197, 66, 0.35);
+            --purple: #9b51e0;
+            --purple-border: rgba(155, 81, 224, 0.35);
+            --green: #00e676;
+            --green-glow: rgba(0, 230, 118, 0.25);
+            --text-main: #f3f0f8;
+            --text-muted: #988eb0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(155, 81, 224, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 100%, rgba(245, 197, 66, 0.08) 0%, transparent 50%);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .portal-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--card-bg);
+            border: 1px solid rgba(245, 197, 66, 0.3);
+            border-radius: 22px;
+            padding: 28px 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(245, 197, 66, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Top Gold Accent Line */
+        .portal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 15%;
+            right: 15%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        /* Logo Section */
+        .logo-wrapper {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--gold), var(--purple), var(--gold));
+            box-shadow: 0 0 24px var(--gold-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-wrapper img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #0a0710;
+        }
+
+        .title {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            font-weight: 900;
+            text-align: center;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 0 0 18px var(--gold-glow);
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+
+        .badge-wrap {
+            text-align: center;
+            margin: 12px 0 20px;
+        }
+
+        .pro-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            border: 1px solid rgba(245, 197, 66, 0.5);
+            background: rgba(245, 197, 66, 0.08);
+            padding: 5px 14px;
+            border-radius: 50px;
+            text-transform: uppercase;
+        }
+
+        /* Status Grid */
+        .status-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .status-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--purple-border);
+            border-radius: 12px;
+            padding: 12px 10px;
+            text-align: center;
+        }
+
+        .status-label {
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .status-value {
+            font-size: 12px;
+            font-weight: 700;
+            color: #5eead4;
+            letter-spacing: 0.5px;
+        }
+
+        /* Routing Nodes */
+        .section-label {
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .nodes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .node-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--purple-border);
+            border-radius: 10px;
+            padding: 10px 6px;
+            color: var(--text-muted);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .node-btn.active {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(245, 197, 66, 0.1);
+            box-shadow: 0 0 12px rgba(245, 197, 66, 0.2);
+        }
+
+        /* Action Buttons */
+        .action-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid var(--purple-border);
+            background: rgba(155, 81, 224, 0.08);
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .action-btn:hover {
+            border-color: var(--gold);
+            background: rgba(245, 197, 66, 0.12);
+        }
+
+        .action-btn.completed {
+            border-color: var(--green);
+            background: rgba(0, 230, 118, 0.12);
+            color: var(--green);
+        }
+
+        /* Main Unlock Button */
+        .unlock-btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: none;
+            margin-top: 4px;
+            margin-bottom: 18px;
+            transition: all 0.3s ease;
+            cursor: not-allowed;
+            background: #221c2e;
+            color: #6b6182;
+            border: 1px solid #332a44;
+        }
+
+        .unlock-btn.ready {
+            cursor: pointer;
+            background: linear-gradient(135deg, #f5c542, #d99b1e);
+            color: #09060d;
+            border: none;
+            box-shadow: 0 0 25px var(--gold-glow);
+        }
+
+        .unlock-btn.ready:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 32px rgba(245, 197, 66, 0.55);
+        }
+
+        /* Terminal Box */
+        .terminal {
+            background: #07050c;
+            border: 1px solid rgba(0, 230, 118, 0.25);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-family: 'Fira Code', monospace;
+            font-size: 10.5px;
+            line-height: 1.6;
+            color: #00e676;
+            height: 130px;
+            overflow-y: auto;
+        }
+
+        .terminal::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .terminal::-webkit-scrollbar-thumb {
+            background: rgba(0, 230, 118, 0.3);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-card">
+        <!-- Logo -->
+        <div class="logo-wrapper">
+            <!-- Apne logo image ka URL yahan dalein -->
+            <img src="YOUR_LOGO_URL_HERE" alt="GWJ Live Logo" onerror="this.src='https://ui-avatars.com/api/?name=GWJ+LIVE&background=0f0b17&color=f5c542&size=200&bold=true'">
+        </div>
+
+        <h1 class="title">GWJ LIVE TEAM</h1>
+        <p class="subtitle">OBSIDIAN ROYAL ACCESS</p>
+
+        <div class="badge-wrap">
+            <span class="pro-badge">✦ PRO PLUS EXCLUSIVE ✦</span>
+        </div>
+
+        <!-- Status Boxes -->
+        <div class="status-grid">
+            <div class="status-box">
+                <div class="status-label">SHIELD</div>
+                <div class="status-value">ROYAL GUARD</div>
+            </div>
+            <div class="status-box">
+                <div class="status-label">NETWORK</div>
+                <div class="status-value">OBSD-SECURED</div>
+            </div>
+        </div>
+
+        <!-- Routing Nodes -->
+        <div class="section-label">Select Routing Node</div>
+        <div class="nodes-grid">
+            <button class="node-btn active" onclick="selectNode(this, 'NODE I - FAST')">NODE I - FAST</button>
+            <button class="node-btn" onclick="selectNode(this, 'NODE II - STEALTH')">NODE II - STEALTH</button>
+            <button class="node-btn" onclick="selectNode(this, 'NODE III - BACKUP')">NODE III - BACKUP</button>
+        </div>
+
+        <!-- Social Gate Buttons -->
+        <button id="tgBtn" class="action-btn" onclick="completeTask('tg')">
+            <span>⚡</span> JOIN TELEGRAM CHANNEL
+        </button>
+
+        <button id="igBtn" class="action-btn" onclick="completeTask('ig')">
+            <span>📸</span> FOLLOW ON INSTAGRAM
+        </button>
+
+        <!-- Final Access Button -->
+        <button id="unlockBtn" class="unlock-btn" onclick="openDestination()" disabled>
+            🔒 COMPLETE TASKS TO UNLOCK
+        </button>
+
+        <!-- Terminal Logs -->
+        <div class="terminal" id="terminalLog">
+            <div>> gwj_live royal engine booting...</div>
+            <div>> ROYAL_BOOT: OK</div>
+            <div>> TOKEN_VERIFIED - ROYAL HANDSHAKE...</div>
+            <div>> PLEASE COMPLETE SOCIAL STEPS TO UNLOCK</div>
+        </div>
+    </div>
+
+    <script>
+        // Apne asli links yahan set karein
+        const TELEGRAM_LINK = "https://t.me/gwjlive"; // Apna Telegram link
+        const INSTAGRAM_LINK = "https://instagram.com/gwj.livee"; // Apna Instagram link
+        const FINAL_DESTINATION_LINK = "https://t.me/gwjlive"; // Unlock hone ke baad khulne wala link
+
+        let tgDone = false;
+        let igDone = false;
+
+        function addLog(message) {
+            const term = document.getElementById('terminalLog');
+            const time = new Date().toLocaleTimeString('en-GB', { hour12: false });
+            const line = document.createElement('div');
+            line.textContent = `> [${time}] ${message}`;
+            term.appendChild(line);
+            term.scrollTop = term.scrollHeight;
+        }
+
+        function selectNode(btn, nodeName) {
+            document.querySelectorAll('.node-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            addLog(`ROUTING SWITCHED TO ${nodeName}`);
+        }
+
+        function completeTask(type) {
+            if (type === 'tg') {
+                window.open(TELEGRAM_LINK, '_blank');
+                tgDone = true;
+                const btn = document.getElementById('tgBtn');
+                btn.classList.add('completed');
+                btn.innerHTML = '<span>✓</span> TELEGRAM JOINED';
+                addLog('TELEGRAM LINK VERIFIED.');
+            } else if (type === 'ig') {
+                window.open(INSTAGRAM_LINK, '_blank');
+                igDone = true;
+                const btn = document.getElementById('igBtn');
+                btn.classList.add('completed');
+                btn.innerHTML = '<span>✓</span> INSTAGRAM FOLLOWED';
+                addLog('INSTAGRAM LINK VERIFIED.');
+            }
+            checkUnlock();
+        }
+
+        function checkUnlock() {
+            if (tgDone && igDone) {
+                const unlockBtn = document.getElementById('unlockBtn');
+                unlockBtn.disabled = false;
+                unlockBtn.classList.add('ready');
+                unlockBtn.innerHTML = '⚡ GENERATE ACCESS ⚡';
+                addLog('ALL SOCIAL TASKS COMPLETED.');
+                addLog('FINAL ACCESS GRANTED!');
+            }
+        }
+
+        function openDestination() {
+            if (tgDone && igDone) {
+                addLog('REDIRECTING TO DESTINATION...');
+                setTimeout(() => {
+                    window.location.href = FINAL_DESTINATION_LINK;
+                }, 600);
+            }
+        }
+    </script>
+
+</body>
+</html>
